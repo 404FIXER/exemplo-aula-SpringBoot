@@ -5,8 +5,10 @@ import br.com.senac.api.modelos.Carro;
 import br.com.senac.api.repositorios.CarroRepositorio;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CarroService {
@@ -25,6 +27,8 @@ public class CarroService {
 
         return carroRepositorio.save(carroPersist);
     }
+
+
 
     public Carro atualizar(Long id, CarroRequestDTO carro) throws Exception {
         if(carroRepositorio.existsById(id) == false) {
@@ -45,5 +49,14 @@ public class CarroService {
         }
 
         carroRepositorio.deleteById(id);
+    }
+
+    public Carro listarById(Long id) {
+        Optional<Carro> carroResult = carroRepositorio.findById(id);
+        if(carroResult.isEmpty()){
+            throw new RuntimeException("Pedido não encontrado");
+
+        }
+        return carroResult.get();
     }
 }

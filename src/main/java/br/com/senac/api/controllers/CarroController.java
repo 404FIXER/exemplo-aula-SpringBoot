@@ -19,7 +19,7 @@ public class CarroController {
     @Autowired
     private CarroService carroService;
 
-    @GetMapping("/listar")
+    @GetMapping("/listar/{id}")
     public ResponseEntity<List<Carro>> listarTodos() {
         return ResponseEntity.ok(carroService.listarTodos());
     }
@@ -40,6 +40,7 @@ public class CarroController {
         try {
             return ResponseEntity.ok(carroService.atualizar(id, carro));
         } catch (Exception e) {
+            e.printStackTrace();
             return ResponseEntity.badRequest().body(null);
         }
     }
